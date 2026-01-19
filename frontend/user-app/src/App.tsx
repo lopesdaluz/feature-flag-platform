@@ -4,6 +4,7 @@ import Admin from "./Admin";
 
 type FeatureFlags = {
   newButton: boolean;
+  darkMode: boolean;
 };
 
 function UserPage() {
@@ -19,19 +20,45 @@ function UserPage() {
   if (!flags) return <p>Loading features...</p>;
 
   return (
-    <div style={{ padding: "2rem" }}>
-      <h1>Feature Flag Demo</h1>
-      {flags.newButton ? (
-        <button style={{ background: "green", color: "white", padding: "1rem 2rem", border: "none", borderRadius: "5px", cursor: "pointer" }}>
-          🚀 New Button
-        </button>
-      ) : (
-        <button style={{ background: "gray", color: "white", padding: "1rem 2rem", border: "none", borderRadius: "5px", cursor: "pointer" }}>
-          Old Button
-        </button>
-      )}
-    </div>
-  );
+  <div
+    style={{
+      minHeight: "100vh",
+      background: flags.darkMode ? "#1a1a1a" : "#fff", // darkMode background
+      color: flags.darkMode ? "#fff" : "#000",          // text color
+    
+    }}
+  >
+    <h1>Feature Flag Demo</h1>
+    {flags.newButton ? (
+      <button
+        style={{
+          background: "green",
+          color: "white",
+          padding: "1rem 2rem",
+          border: "none",
+          borderRadius: "5px",
+          cursor: "pointer",
+        }}
+      >
+        🚀 New Button
+      </button>
+    ) : (
+      <button
+        style={{
+          background: "gray",
+          color: "white",
+          padding: "1rem 2rem",
+          border: "none",
+          borderRadius: "5px",
+          cursor: "pointer",
+        }}
+      >
+        Old Button
+      </button>
+    )}
+  </div>
+);
+
 }
 
 function App() {
